@@ -1,0 +1,13 @@
+<%@ page import="br.taskapp.auth.SessionControl, br.taskapp.util.Html" %>
+<header class="topo">
+    <strong>TaskApp</strong>
+    <nav>
+        <a href="autorizo.jsp">Início</a>
+        <a href="tarefas.jsp">Tarefas</a>
+    </nav>
+    <form action="logout.jsp" method="post" class="sair">
+        <input type="hidden" name="_csrf" value="<%= Html.esc(SessionControl.csrf(session)) %>">
+        <span class="quem"><%= Html.esc(usuario) %></span>
+        <button type="submit" class="secundario">Sair</button>
+    </form>
+</header>

@@ -1,0 +1,9 @@
+.git
+.github
+.devcontainer
+.vscode
+.idea
+target
+*.war
+*.zip
+.env

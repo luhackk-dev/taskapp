@@ -1,0 +1,16 @@
+<%--
+  Guarda de página protegida (molde de "autorizo.jsp e mais").
+  Inclua NO INÍCIO de toda página que exige login:
+      <%@ include file="/WEB-INF/jspf/guard.jspf" %>
+  Averigua o token da sessão com o banco de dados. Se incondizente, o token é
+  invalidado e o usuário volta para index.jsp. Disponibiliza a variável "usuario".
+--%>
+<%@ page import="br.taskapp.auth.SessionControl" %>
+<%
+    SessionControl.cabecalhosSeguros(response);
+    final String usuario = SessionControl.usuarioAutorizado(request);
+    if (usuario == null) {
+        response.sendRedirect("index.jsp");
+        return;
+    }
+%>
